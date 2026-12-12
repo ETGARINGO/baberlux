@@ -49,8 +49,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="prefetch" href="https://script.google.com/macros/s/AKfycbwJnbetY6Bgcql9XlRVKyQ4KAHrJSoe7gwrQIqWMCky3rY7odld4tjnWcept79ZXJsy/exec?page=admin&branch=main">
+  <link rel="prefetch" id="branchPrefetch" href="https://script.google.com/macros/s/AKfycbzfHiTn5oJcTiQ8XRBFNvnpgENzwHS0r_uTnr5zJMGjO797JnPuzKrT0X7fR2ABSSm7/exec?page=admin&branch=main">
   <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
   <link rel="preconnect" href="https://kingoffadezph.com">
 
   <style>
@@ -1874,7 +1875,7 @@
 
   <script>
     const ADMIN_PIN = "2026";
-    const BASE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJnbetY6Bgcql9XlRVKyQ4KAHrJSoe7gwrQIqWMCky3rY7odld4tjnWcept79ZXJsy/exec";
+    const BASE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzfHiTn5oJcTiQ8XRBFNvnpgENzwHS0r_uTnr5zJMGjO797JnPuzKrT0X7fR2ABSSm7/exec";
     const DETAILS_URL = "https://kingoffadezph.com/?shem=aimgspe";
 
     // =========================================================================
@@ -1967,6 +1968,7 @@
     const modalTitle = document.getElementById('modalTitle');
     const modalBranchLogo = document.getElementById('modalBranchLogo');
     const modalBranchSelect = document.getElementById('modalBranchSelect');
+    const branchPrefetch = document.getElementById('branchPrefetch');
 
     const branchTabs = document.querySelectorAll('.branch-tab');
     const heroBrandLogo = document.getElementById('heroBrandLogo');
@@ -2022,6 +2024,10 @@
       if (!data) return;
       currentBranchKey = branchKey;
       localStorage.setItem('kof_admin_branch', branchKey);
+
+      if (branchPrefetch) {
+        branchPrefetch.href = `${BASE_SCRIPT_URL}?page=admin&branch=${encodeURIComponent(data.branchParam)}`;
+      }
 
       branchTabs.forEach(tab => {
         tab.classList.toggle('active', tab.dataset.branch === branchKey);
@@ -2146,6 +2152,7 @@
         showAdminPanel();
       } else {
         updatePinDots(true);
+        pinError.textContent = "Invalid PIN";
         pinError.classList.add('visible');
         mainCard.classList.remove('shake');
         void mainCard.offsetWidth;
