@@ -6,30 +6,30 @@
   <title>3R Lending App</title>
 
   <!-- Browser Tab / Favicon Icons -->
-  <link rel="icon" type="image/jpeg" href="3rlogo.jpeg">
-  <link rel="shortcut icon" type="image/jpeg" href="3rlogo.jpeg">
+  <link rel="icon" type="image/jpeg" href="rmclogo.jfif">
+  <link rel="shortcut icon" type="image/jpeg" href="rmclogo.jfif">
 
   <!-- iOS / Home Screen App Icon -->
-  <link rel="apple-touch-icon" href="3rlogo.jpeg">
+  <link rel="apple-touch-icon" href="rmclogo.jfif">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="3R Lending">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
   <!-- Android / Theme Color -->
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2563eb">
   <meta name="mobile-web-app-capable" content="yes">
 
   <!-- Link Preview Icons (Facebook, Messenger, WhatsApp, Viber, etc.) -->
   <meta property="og:title" content="3R Lending App">
   <meta property="og:description" content="3R Lending App Portal">
-  <meta property="og:image" content="3rlogo.jpeg">
+  <meta property="og:image" content="rmclogo.jfif">
   <meta property="og:type" content="website">
 
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="3R Lending App">
   <meta name="twitter:description" content="3R Lending App Portal">
-  <meta name="twitter:image" content="3rlogo.jpeg">
+  <meta name="twitter:image" content="rmclogo.jfif">
 
   <style>
     * {
@@ -42,9 +42,11 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      background-color: #f4f6f9;
+      background-color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
     }
 
+    /* Full-screen iframe */
     iframe {
       position: fixed;
       top: 0;
@@ -52,14 +54,351 @@
       width: 100%;
       height: 100%;
       border: none;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    iframe.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Animated Splash Screen */
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .logo-wrap::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, 0.12);
+      animation: pulseRing 1.8s ease-out infinite;
+    }
+
+    .logo-wrap img {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+      background: #ffffff;
+    }
+
+    .splash-loader {
+      width: 120px;
+      height: 4px;
+      background: rgba(15, 23, 42, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.35s forwards;
+    }
+
+    .splash-loader-bar {
+      width: 45%;
+      height: 100%;
+      background: #2563eb;
+      border-radius: 999px;
+      animation: slideBar 1.2s ease-in-out infinite;
+    }
+
+    /* Install App Banner */
+    #installBanner {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      width: calc(100% - 32px);
+      max-width: 420px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 14px;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 9000;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #installBanner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #installBanner img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .install-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .install-text strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .install-text span {
+      display: block;
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.3;
+    }
+
+    .install-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    #installBtn {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #installBtn:active {
+      background: #1d4ed8;
+    }
+
+    #dismissInstall {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    @keyframes popIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.75) translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.9;
+      }
+      100% {
+        transform: scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideBar {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(280%);
+      }
     }
   </style>
 </head>
 <body>
+  <!-- Animated Entrance Screen -->
+  <div id="splash">
+    <div class="logo-wrap">
+      <img src="rmclogo.jfif" alt="3R Lending Logo">
+    </div>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Full-view App -->
   <iframe
-    src="https://script.google.com/macros/s/AKfycbxmQIzc0y2ovFNDBFR_RtzPyVYiM6ztKh4eqHAXnEPoEI7wlla3LqV-V2JpZ6SPIT3h5Q/exec"
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbw_IZRxtjmrUB2BD0VSW_9QC_nPnBt2Uws5WvxWS-KtITJ297ptU-tNfzywM9N46Nb5/exec"
     allowfullscreen
     allow="fullscreen">
   </iframe>
+
+  <!-- Suggested Download / Install App Banner -->
+  <div id="installBanner" role="dialog" aria-label="Install 3R Lending App">
+    <img src="rmclogo.jfif" alt="3R Lending Icon">
+    <div class="install-text">
+      <strong>3R Lending App</strong>
+      <span id="installSubtitle">Install for quick access anytime</span>
+    </div>
+    <div class="install-actions">
+      <button id="installBtn" type="button">Install</button>
+      <button id="dismissInstall" type="button" aria-label="Close">&times;</button>
+    </div>
+  </div>
+
+  <script>
+    const splash = document.getElementById('splash');
+    const iframe = document.getElementById('appFrame');
+    let revealed = false;
+
+    function showApp() {
+      if (revealed) return;
+      revealed = true;
+      splash.classList.add('hide');
+      iframe.classList.add('visible');
+    }
+
+    // Wait a moment so the entrance animation is visible, then reveal when loaded
+    iframe.addEventListener('load', () => {
+      setTimeout(showApp, 900);
+    });
+
+    // Fallback in case the iframe takes too long or blocks load event
+    setTimeout(showApp, 3500);
+
+    // Inline Web App Manifest (no external manifest.json needed)
+    const baseUrl = window.location.href.split('?')[0].split('#')[0];
+    const iconUrl = new URL('rmclogo.jfif', baseUrl).href;
+    const manifest = {
+      name: '3R Lending App',
+      short_name: '3R Lending',
+      description: '3R Lending App Portal',
+      start_url: baseUrl,
+      display: 'standalone',
+      background_color: '#ffffff',
+      theme_color: '#2563eb',
+      orientation: 'portrait',
+      icons: [
+        { src: iconUrl, sizes: '192x192', type: 'image/jpeg', purpose: 'any maskable' },
+        { src: iconUrl, sizes: '512x512', type: 'image/jpeg', purpose: 'any maskable' }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(manifestBlob);
+    document.head.appendChild(manifestLink);
+
+    // Inline Service Worker attempt (works where blob SW is permitted; real sw.js recommended for strict Chrome PWA)
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        self.addEventListener('install', () => self.skipWaiting());
+        self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
+        self.addEventListener('fetch', (e) => e.respondWith(fetch(e.request)));
+      `;
+      try {
+        const swUrl = URL.createObjectURL(new Blob([swCode], { type: 'text/javascript' }));
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      } catch (e) {}
+    }
+
+    // Install Prompt Logic
+    const installBanner = document.getElementById('installBanner');
+    const installBtn = document.getElementById('installBtn');
+    const installSubtitle = document.getElementById('installSubtitle');
+    const dismissInstall = document.getElementById('dismissInstall');
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    let deferredPrompt = null;
+
+    if (!isStandalone && !sessionStorage.getItem('installDismissed')) {
+      // Android / Desktop Chrome & Edge native prompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = 'inline-block';
+        installSubtitle.textContent = 'Install for quick access anytime';
+        setTimeout(() => installBanner.classList.add('show'), 1800);
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          if (outcome === 'accepted') {
+            installBanner.classList.remove('show');
+          }
+          deferredPrompt = null;
+        } else {
+          installSubtitle.textContent = 'Tap browser menu (⋮) → "Add to Home screen"';
+          installBtn.style.display = 'none';
+        }
+      });
+
+      // Fallback guidance for iOS Safari or browsers without native prompt support
+      setTimeout(() => {
+        if (!deferredPrompt) {
+          if (isIOS) {
+            installSubtitle.textContent = 'Tap Share → "Add to Home Screen"';
+            installBtn.style.display = 'none';
+          }
+          installBanner.classList.add('show');
+        }
+      }, 2800);
+
+      dismissInstall.addEventListener('click', () => {
+        installBanner.classList.remove('show');
+        sessionStorage.setItem('installDismissed', '1');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        installBanner.classList.remove('show');
+        deferredPrompt = null;
+      });
+    }
+  </script>
 </body>
 </html>
