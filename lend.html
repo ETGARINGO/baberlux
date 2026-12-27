@@ -74,7 +74,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
       overflow: hidden;
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
@@ -85,8 +85,8 @@
       pointer-events: none;
     }
 
-    /* Floating Currency Layer */
-    .currency-layer {
+    /* Floating Peso Coins Layer */
+    .peso-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
@@ -94,49 +94,50 @@
       z-index: 0;
     }
 
-    .currency-coin {
+    .peso-coin {
       position: absolute;
-      bottom: -60px;
+      bottom: -64px;
       left: var(--x, 50%);
-      width: var(--size, 36px);
-      height: var(--size, 36px);
+      width: var(--size, 38px);
+      height: var(--size, 38px);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: calc(var(--size, 36px) * 0.48);
-      color: #1e3a8a;
+      font-weight: 900;
+      font-size: calc(var(--size, 38px) * 0.54);
+      color: #0f172a;
       background: radial-gradient(circle at 30% 30%, #fef08a 0%, #f59e0b 65%, #b45309 100%);
-      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.5);
       opacity: 0;
-      animation: currencyFloat var(--duration, 6s) ease-in-out var(--delay, 0s) infinite;
+      animation: pesoFloat var(--duration, 6s) ease-in-out var(--delay, 0s) infinite;
     }
 
-    @keyframes currencyFloat {
+    @keyframes pesoFloat {
       0% {
         transform: translate3d(0, 0, 0) rotateY(0deg) scale(0.85);
         opacity: 0;
       }
       12% {
-        opacity: var(--alpha, 0.75);
+        opacity: var(--alpha, 0.78);
       }
       50% {
-        transform: translate3d(var(--drift, 24px), -55vh, 0) rotateY(180deg) scale(1);
-        opacity: var(--alpha, 0.75);
+        transform: translate3d(var(--drift, 24px), -55vh, 0) rotateY(180deg) scale(1.04);
+        opacity: var(--alpha, 0.78);
       }
       88% {
-        opacity: var(--alpha, 0.75);
+        opacity: var(--alpha, 0.78);
       }
       100% {
-        transform: translate3d(calc(var(--drift, 24px) * -0.5), -115vh, 0) rotateY(360deg) scale(0.9);
+        transform: translate3d(calc(var(--drift, 24px) * -0.5), -115vh, 0) rotateY(360deg) scale(0.92);
         opacity: 0;
       }
     }
 
     .logo-wrap,
-    .splash-loader,
-    .splash-label {
+    .peso-badge,
+    .splash-label,
+    .splash-loader {
       position: relative;
       z-index: 1;
     }
@@ -151,10 +152,10 @@
     .logo-wrap::before {
       content: "";
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 132px;
+      height: 132px;
       border-radius: 50%;
-      background: rgba(59, 130, 246, 0.14);
+      background: rgba(37, 99, 235, 0.14);
       animation: pulseRing 1.8s ease-out infinite;
     }
 
@@ -164,21 +165,46 @@
       height: 100px;
       object-fit: cover;
       border-radius: 24px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
       background: #ffffff;
+    }
+
+    /* Spinning Peso Loading Emblem */
+    .peso-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f172a;
+      background: radial-gradient(circle at 30% 30%, #fef9c3 0%, #f59e0b 65%, #b45309 100%);
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.28), inset 0 0 0 2.5px rgba(255, 255, 255, 0.6);
+      animation: pesoSpin 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pesoSpin {
+      0%, 100% {
+        transform: rotateY(0deg) translateY(0);
+      }
+      50% {
+        transform: rotateY(180deg) translateY(-6px);
+      }
     }
 
     .splash-label {
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.04em;
-      color: #334155;
+      color: #1e293b;
       opacity: 0;
       animation: fadeUp 0.5s ease 0.25s forwards;
     }
 
     .splash-loader {
-      width: 140px;
+      width: 150px;
       height: 5px;
       background: rgba(15, 23, 42, 0.1);
       border-radius: 999px;
@@ -188,38 +214,42 @@
     }
 
     .splash-loader-bar {
-      width: 45%;
+      width: 48%;
       height: 100%;
       background: linear-gradient(90deg, #2563eb, #f59e0b);
       border-radius: 999px;
       animation: slideBar 1.2s ease-in-out infinite;
     }
 
-    /* Install App Banner */
-    #installBanner {
+    /* Device Download / Install Sheet */
+    #installSheet {
       position: fixed;
-      bottom: 16px;
+      bottom: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(130%);
-      width: calc(100% - 32px);
-      max-width: 420px;
+      transform: translateX(-50%) translateY(140%);
+      width: calc(100% - 24px);
+      max-width: 470px;
       background: #0f172a;
       color: #ffffff;
-      padding: 12px 14px;
-      border-radius: 16px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.34);
       z-index: 9000;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #installBanner.show {
+    #installSheet.show {
       transform: translateX(-50%) translateY(0);
     }
 
-    #installBanner img {
+    .sheet-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .sheet-top img {
       width: 42px;
       height: 42px;
       border-radius: 10px;
@@ -228,54 +258,87 @@
       flex-shrink: 0;
     }
 
-    .install-text {
+    .sheet-title {
       flex: 1;
       min-width: 0;
     }
 
-    .install-text strong {
+    .sheet-title strong {
       display: block;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .install-text span {
+    .sheet-title span {
       display: block;
       font-size: 12px;
       color: #cbd5e1;
-      line-height: 1.3;
     }
 
-    .install-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    #installBtn {
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    #installBtn:active {
-      background: #1d4ed8;
-    }
-
-    #dismissInstall {
+    #closeSheet {
       background: transparent;
       color: #94a3b8;
       border: none;
-      font-size: 18px;
+      font-size: 20px;
       line-height: 1;
       padding: 4px 6px;
       cursor: pointer;
+    }
+
+    .device-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .device-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .device-btn.active,
+    .device-btn:hover {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .sheet-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #guideText {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    #primaryActionBtn {
+      background: #f59e0b;
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #primaryActionBtn:hover {
+      background: #fbbf24;
     }
 
     @keyframes popIn {
@@ -322,21 +385,22 @@
   </style>
 </head>
 <body>
-  <!-- Animated Entrance Screen -->
+  <!-- Animated Peso Splash Screen -->
   <div id="splash">
-    <div class="currency-layer" aria-hidden="true">
-      <div class="currency-coin" style="--x: 8%; --size: 32px; --duration: 5.8s; --delay: 0s; --drift: 22px; --alpha: 0.65;">₱</div>
-      <div class="currency-coin" style="--x: 20%; --size: 42px; --duration: 6.9s; --delay: 0.9s; --drift: -28px; --alpha: 0.72;">$</div>
-      <div class="currency-coin" style="--x: 34%; --size: 28px; --duration: 5.4s; --delay: 1.6s; --drift: 18px; --alpha: 0.58;">₱</div>
-      <div class="currency-coin" style="--x: 49%; --size: 40px; --duration: 6.5s; --delay: 0.4s; --drift: -20px; --alpha: 0.7;">€</div>
-      <div class="currency-coin" style="--x: 64%; --size: 34px; --duration: 6.1s; --delay: 1.3s; --drift: 26px; --alpha: 0.65;">₱</div>
-      <div class="currency-coin" style="--x: 78%; --size: 44px; --duration: 7.2s; --delay: 0.6s; --drift: -32px; --alpha: 0.72;">$</div>
-      <div class="currency-coin" style="--x: 91%; --size: 30px; --duration: 5.9s; --delay: 1.9s; --drift: -18px; --alpha: 0.6;">£</div>
+    <div class="peso-layer" aria-hidden="true">
+      <div class="peso-coin" style="--x: 7%; --size: 32px; --duration: 5.7s; --delay: 0s; --drift: 22px; --alpha: 0.72;">₱</div>
+      <div class="peso-coin" style="--x: 19%; --size: 42px; --duration: 6.8s; --delay: 0.8s; --drift: -26px; --alpha: 0.78;">₱</div>
+      <div class="peso-coin" style="--x: 33%; --size: 28px; --duration: 5.3s; --delay: 1.5s; --drift: 18px; --alpha: 0.65;">₱</div>
+      <div class="peso-coin" style="--x: 48%; --size: 44px; --duration: 6.5s; --delay: 0.4s; --drift: -20px; --alpha: 0.8;">₱</div>
+      <div class="peso-coin" style="--x: 63%; --size: 36px; --duration: 6.1s; --delay: 1.2s; --drift: 25px; --alpha: 0.72;">₱</div>
+      <div class="peso-coin" style="--x: 78%; --size: 42px; --duration: 7.1s; --delay: 0.6s; --drift: -30px; --alpha: 0.78;">₱</div>
+      <div class="peso-coin" style="--x: 91%; --size: 30px; --duration: 5.9s; --delay: 1.8s; --drift: -18px; --alpha: 0.68;">₱</div>
     </div>
 
     <div class="logo-wrap">
       <img src="rmclogo.jfif" alt="3R Lending Logo">
     </div>
+    <div class="peso-badge" aria-hidden="true">₱</div>
     <div class="splash-label">Loading 3R Lending Portal...</div>
     <div class="splash-loader">
       <div class="splash-loader-bar"></div>
@@ -351,16 +415,27 @@
     allow="fullscreen">
   </iframe>
 
-  <!-- Suggested Download / Install App Banner -->
-  <div id="installBanner" role="dialog" aria-label="Install 3R Lending App">
-    <img src="rmclogo.jfif" alt="3R Lending Icon">
-    <div class="install-text">
-      <strong>3R Lending App</strong>
-      <span id="installSubtitle">Install for quick access anytime</span>
+  <!-- Suggested Auto-Download / Install Sheet (iOS, Android, Windows, Any Mode) -->
+  <div id="installSheet" role="dialog" aria-label="Download 3R Lending App">
+    <div class="sheet-top">
+      <img src="rmclogo.jfif" alt="3R Lending Icon">
+      <div class="sheet-title">
+        <strong>Get 3R Lending App</strong>
+        <span id="detectedMode">Detected: Auto</span>
+      </div>
+      <button id="closeSheet" type="button" aria-label="Close">&times;</button>
     </div>
-    <div class="install-actions">
-      <button id="installBtn" type="button">Install</button>
-      <button id="dismissInstall" type="button" aria-label="Close">&times;</button>
+
+    <div class="device-pills" role="tablist" aria-label="Choose device">
+      <button class="device-btn" data-mode="android" type="button">Android</button>
+      <button class="device-btn" data-mode="ios" type="button">iOS</button>
+      <button class="device-btn" data-mode="windows" type="button">Windows</button>
+      <button class="device-btn" data-mode="any" type="button">Any Mode</button>
+    </div>
+
+    <div class="sheet-actions">
+      <div id="guideText">Select a device to install or download launcher.</div>
+      <button id="primaryActionBtn" type="button">Install App</button>
     </div>
   </div>
 
@@ -376,15 +451,12 @@
       iframe.classList.add('visible');
     }
 
-    // Wait a moment so the entrance animation is visible, then reveal when loaded
     iframe.addEventListener('load', () => {
       setTimeout(showApp, 900);
     });
-
-    // Fallback in case the iframe takes too long or blocks load event
     setTimeout(showApp, 3500);
 
-    // Inline Web App Manifest (no external manifest.json needed)
+    // Inline Web App Manifest
     const baseUrl = window.location.href.split('?')[0].split('#')[0];
     const iconUrl = new URL('rmclogo.jfif', baseUrl).href;
     const manifest = {
@@ -420,58 +492,129 @@
       } catch (e) {}
     }
 
-    // Install Prompt Logic
-    const installBanner = document.getElementById('installBanner');
-    const installBtn = document.getElementById('installBtn');
-    const installSubtitle = document.getElementById('installSubtitle');
-    const dismissInstall = document.getElementById('dismissInstall');
+    // Device Detection & Auto-Download / Install Suggestions
+    const installSheet = document.getElementById('installSheet');
+    const detectedModeEl = document.getElementById('detectedMode');
+    const guideText = document.getElementById('guideText');
+    const primaryActionBtn = document.getElementById('primaryActionBtn');
+    const closeSheet = document.getElementById('closeSheet');
+    const deviceBtns = Array.from(document.querySelectorAll('.device-btn'));
 
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const ua = navigator.userAgent;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    const isAndroid = /Android/i.test(ua);
+    const isWindows = /Windows/i.test(ua);
+
     let deferredPrompt = null;
+    let currentMode = isAndroid ? 'android' : isIOS ? 'ios' : isWindows ? 'windows' : 'any';
 
-    if (!isStandalone && !sessionStorage.getItem('installDismissed')) {
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredPrompt = e;
-        installBtn.style.display = 'inline-block';
-        installSubtitle.textContent = 'Install for quick access anytime';
-        setTimeout(() => installBanner.classList.add('show'), 1800);
+    const modeConfig = {
+      android: {
+        label: 'Detected: Android',
+        text: 'Tap Install App for instant home-screen app, or download shortcut.',
+        cta: 'Install App'
+      },
+      ios: {
+        label: 'Detected: iOS (iPhone/iPad)',
+        text: 'In Safari: tap Share (↑) → Add to Home Screen, or save shortcut.',
+        cta: 'Save Shortcut'
+      },
+      windows: {
+        label: 'Detected: Windows PC',
+        text: 'Install as desktop app via browser prompt, or download .url launcher.',
+        cta: 'Download .URL'
+      },
+      any: {
+        label: 'Detected: Any Mode / Browser',
+        text: 'Install PWA if supported, or download HTML/URL launcher file.',
+        cta: 'Download App'
+      }
+    };
+
+    function setMode(mode) {
+      currentMode = mode;
+      const cfg = modeConfig[mode] || modeConfig.any;
+      detectedModeEl.textContent = cfg.label;
+      guideText.textContent = cfg.text;
+      primaryActionBtn.textContent = (mode === 'android' && deferredPrompt) ? 'Install App' : cfg.cta;
+
+      deviceBtns.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
       });
+    }
 
-      installBtn.addEventListener('click', async () => {
-        if (deferredPrompt) {
-          deferredPrompt.prompt();
-          const { outcome } = await deferredPrompt.userChoice;
-          if (outcome === 'accepted') {
-            installBanner.classList.remove('show');
-          }
-          deferredPrompt = null;
-        } else {
-          installSubtitle.textContent = 'Tap browser menu (⋮) → "Add to Home screen"';
-          installBtn.style.display = 'none';
+    function triggerFileDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function handlePrimaryAction() {
+      if (deferredPrompt && (currentMode === 'android' || currentMode === 'windows' || currentMode === 'any')) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installSheet.classList.remove('show');
         }
-      });
-
-      setTimeout(() => {
-        if (!deferredPrompt) {
-          if (isIOS) {
-            installSubtitle.textContent = 'Tap Share → "Add to Home Screen"';
-            installBtn.style.display = 'none';
-          }
-          installBanner.classList.add('show');
-        }
-      }, 2800);
-
-      dismissInstall.addEventListener('click', () => {
-        installBanner.classList.remove('show');
-        sessionStorage.setItem('installDismissed', '1');
-      });
-
-      window.addEventListener('appinstalled', () => {
-        installBanner.classList.remove('show');
         deferredPrompt = null;
-      });
+        return;
+      }
+
+      if (currentMode === 'windows') {
+        const urlShortcut = `[InternetShortcut]\r\nURL=${baseUrl}\r\nIconIndex=0\r\n`;
+        triggerFileDownload('3R-Lending-App.url', urlShortcut, 'text/plain');
+        guideText.textContent = 'Downloaded 3R-Lending-App.url — double-click to open as app.';
+        return;
+      }
+
+      if (currentMode === 'ios') {
+        const webloc = `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>URL</key><string>${baseUrl}</string></dict></plist>`;
+        triggerFileDownload('3R-Lending-App.webloc', webloc, 'application/xml');
+        guideText.textContent = 'Saved bookmark file. For Home Screen icon, use Safari Share → Add to Home Screen.';
+        return;
+      }
+
+      // Android / Any Mode fallback launcher
+      const htmlLauncher = `<!doctype html><meta http-equiv="refresh" content="0;url=${baseUrl}"><title>3R Lending App</title><a href="${baseUrl}">Open 3R Lending App</a>`;
+      triggerFileDownload('3R-Lending-App-Launcher.html', htmlLauncher, 'text/html');
+      guideText.textContent = 'Downloaded launcher. Or use browser menu (⋮) → Install app / Add to Home screen.';
+    }
+
+    deviceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode));
+    });
+
+    primaryActionBtn.addEventListener('click', handlePrimaryAction);
+
+    closeSheet.addEventListener('click', () => {
+      installSheet.classList.remove('show');
+      sessionStorage.setItem('installSheetDismissed', '1');
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setMode(currentMode);
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installSheet.classList.remove('show');
+      deferredPrompt = null;
+    });
+
+    setMode(currentMode);
+
+    if (!isStandalone && !sessionStorage.getItem('installSheetDismissed')) {
+      setTimeout(() => {
+        installSheet.classList.add('show');
+      }, 2200);
     }
   </script>
 </body>
