@@ -75,6 +75,7 @@
       align-items: center;
       justify-content: center;
       gap: 20px;
+      overflow: hidden;
       transition: opacity 0.6s ease, visibility 0.6s ease;
     }
 
@@ -84,8 +85,63 @@
       pointer-events: none;
     }
 
-    .logo-wrap {
+    /* Floating Currency Layer */
+    .currency-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .currency-coin {
+      position: absolute;
+      bottom: -60px;
+      left: var(--x, 50%);
+      width: var(--size, 36px);
+      height: var(--size, 36px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: calc(var(--size, 36px) * 0.48);
+      color: #1e3a8a;
+      background: radial-gradient(circle at 30% 30%, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+      box-shadow: 0 6px 16px rgba(180, 83, 9, 0.25), inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+      opacity: 0;
+      animation: currencyFloat var(--duration, 6s) ease-in-out var(--delay, 0s) infinite;
+    }
+
+    @keyframes currencyFloat {
+      0% {
+        transform: translate3d(0, 0, 0) rotateY(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--alpha, 0.75);
+      }
+      50% {
+        transform: translate3d(var(--drift, 24px), -55vh, 0) rotateY(180deg) scale(1);
+        opacity: var(--alpha, 0.75);
+      }
+      88% {
+        opacity: var(--alpha, 0.75);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 24px) * -0.5), -115vh, 0) rotateY(360deg) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .logo-wrap,
+    .splash-loader,
+    .splash-label {
       position: relative;
+      z-index: 1;
+    }
+
+    .logo-wrap {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -98,7 +154,7 @@
       width: 130px;
       height: 130px;
       border-radius: 50%;
-      background: rgba(59, 130, 246, 0.12);
+      background: rgba(59, 130, 246, 0.14);
       animation: pulseRing 1.8s ease-out infinite;
     }
 
@@ -108,13 +164,22 @@
       height: 100px;
       object-fit: cover;
       border-radius: 24px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.15);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
       background: #ffffff;
     }
 
+    .splash-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #334155;
+      opacity: 0;
+      animation: fadeUp 0.5s ease 0.25s forwards;
+    }
+
     .splash-loader {
-      width: 120px;
-      height: 4px;
+      width: 140px;
+      height: 5px;
       background: rgba(15, 23, 42, 0.1);
       border-radius: 999px;
       overflow: hidden;
@@ -125,7 +190,7 @@
     .splash-loader-bar {
       width: 45%;
       height: 100%;
-      background: #2563eb;
+      background: linear-gradient(90deg, #2563eb, #f59e0b);
       border-radius: 999px;
       animation: slideBar 1.2s ease-in-out infinite;
     }
@@ -259,9 +324,20 @@
 <body>
   <!-- Animated Entrance Screen -->
   <div id="splash">
+    <div class="currency-layer" aria-hidden="true">
+      <div class="currency-coin" style="--x: 8%; --size: 32px; --duration: 5.8s; --delay: 0s; --drift: 22px; --alpha: 0.65;">₱</div>
+      <div class="currency-coin" style="--x: 20%; --size: 42px; --duration: 6.9s; --delay: 0.9s; --drift: -28px; --alpha: 0.72;">$</div>
+      <div class="currency-coin" style="--x: 34%; --size: 28px; --duration: 5.4s; --delay: 1.6s; --drift: 18px; --alpha: 0.58;">₱</div>
+      <div class="currency-coin" style="--x: 49%; --size: 40px; --duration: 6.5s; --delay: 0.4s; --drift: -20px; --alpha: 0.7;">€</div>
+      <div class="currency-coin" style="--x: 64%; --size: 34px; --duration: 6.1s; --delay: 1.3s; --drift: 26px; --alpha: 0.65;">₱</div>
+      <div class="currency-coin" style="--x: 78%; --size: 44px; --duration: 7.2s; --delay: 0.6s; --drift: -32px; --alpha: 0.72;">$</div>
+      <div class="currency-coin" style="--x: 91%; --size: 30px; --duration: 5.9s; --delay: 1.9s; --drift: -18px; --alpha: 0.6;">£</div>
+    </div>
+
     <div class="logo-wrap">
       <img src="rmclogo.jfif" alt="3R Lending Logo">
     </div>
+    <div class="splash-label">Loading 3R Lending Portal...</div>
     <div class="splash-loader">
       <div class="splash-loader-bar"></div>
     </div>
@@ -331,7 +407,7 @@
     manifestLink.href = URL.createObjectURL(manifestBlob);
     document.head.appendChild(manifestLink);
 
-    // Inline Service Worker attempt (works where blob SW is permitted; real sw.js recommended for strict Chrome PWA)
+    // Inline Service Worker attempt
     if ('serviceWorker' in navigator) {
       const swCode = `
         self.addEventListener('install', () => self.skipWaiting());
@@ -355,7 +431,6 @@
     let deferredPrompt = null;
 
     if (!isStandalone && !sessionStorage.getItem('installDismissed')) {
-      // Android / Desktop Chrome & Edge native prompt
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
@@ -378,7 +453,6 @@
         }
       });
 
-      // Fallback guidance for iOS Safari or browsers without native prompt support
       setTimeout(() => {
         if (!deferredPrompt) {
           if (isIOS) {
